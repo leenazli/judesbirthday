@@ -68,7 +68,7 @@ button,input,textarea{font:inherit}
         <div><b id="ss">--</b><span>seg</span></div>
       </div>
       <div class="party" id="party"></div>
-      <p class="cdnote" id="cdnote">Es lo que falta para la <strong>medianoche del viernes 18 de diciembre</strong> (12:00 a. m., hora de Colombia). El formulario cierra antes: el <strong>jueves 17 a las 10:00 p. m.</strong></p>
+      <p class="cdnote" id="cdnote">Es lo que falta para la <strong>medianoche del viernes 18 de diciembre</strong> (12:00 a. m., hora de Colombia). El formulario cierra antes: el <strong>jueves 17 a las 11:50 p. m.</strong></p>
     </div>
     <div class="side">
     <button class="tape" id="tape" type="button" aria-pressed="false" aria-label="Reproducir música de fondo">
@@ -236,7 +236,7 @@ button,input,textarea{font:inherit}
   <div class="wrap">
     <section class="book" aria-labelledby="ft">
       <h2 id="ft">Tu dedicatoria</h2>
-      <p class="lead">Tienes hasta el <strong>jueves 17 de diciembre a las 10:00 p. m., hora de Colombia</strong>. <span id="dl"></span></p>
+      <p class="lead">Tienes hasta el <strong>jueves 17 de diciembre a las 11:50 p. m., hora de Colombia</strong>. <span id="dl"></span></p>
       <div class="need"><b>Antes de empezar, ten a la mano:</b>
         <ul><li>Tu nombre y tu FC.</li><li>Una canción: su nombre, el artista y una imagen de su portada.</li><li>Un anime o manga (que no sea JJK ni Naruto) y una imagen de su portada.</li></ul>
         <small>Las portadas son imágenes: puedes buscarlas en Google Imágenes y guardarlas en tu celular o computadora antes de empezar.</small></div>
@@ -287,7 +287,7 @@ button,input,textarea{font:inherit}
       <h2 id="it">El plan</h2>
       <p class="lead">Sigue estos pasos en orden. Todas las horas son de <strong>Colombia</strong>; más abajo ves qué hora es en tu país.</p>
       <ol class="steps">
-        <li><div><h3>Llena el formulario</h3><p class="when">Hasta el jueves 17 · 10:00 p. m.</p><p>Completa tus datos, la canción y el anime o manga, sube las dos portadas y toca <b>“Enviar mi carta”</b>. Cuando salga el mensaje de “¡Enviada!”, listo: tu carta aparece al final de la página.</p></div></li>
+        <li><div><h3>Llena el formulario</h3><p class="when">Hasta el jueves 17 · 11:50 p. m.</p><p>Completa tus datos, la canción y el anime o manga, sube las dos portadas y toca <b>“Enviar mi carta”</b>. Cuando salga el mensaje de “¡Enviada!”, listo: tu carta aparece al final de la página.</p></div></li>
         <li><div><h3>Vuelve por el kit</h3><p class="when">Desde el jueves 17 · 7:00 p. m.</p><p>Abre otra vez esta misma página. En <b>“Kit de medianoche”</b> estarán la portada y la historia. Toca <b>“Descargar”</b> en cada una y guárdalas en tu celular.</p></div></li>
         <li><div><h3>Cambia tu portada de Facebook</h3><p class="when">Viernes 18 · 12:00 a. m. (medianoche)</p><p>En Facebook entra a tu perfil, toca la cámara que está sobre tu foto de portada, elige <b>“Subir foto”</b> y escoge la portada del kit. Guarda los cambios.</p></div></li>
         <li><div><h3>Sube la historia</h3><p class="when">A la misma hora, medianoche</p><p>En Facebook toca <b>“Crear historia”</b>, elige la imagen de historia del kit y toca <b>“Compartir”</b>.</p></div></li>
@@ -338,7 +338,7 @@ footer{text-align:center;padding:22px 16px;font-size:14px;color:var(--soft)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T=Date.parse('2026-12-18T00:00:00-05:00'),END=T+864e5,REVEAL=T-5*36e5,CLOSE=Date.parse('2026-12-17T22:00:00-05:00');
+const T=Date.parse('2026-12-18T00:00:00-05:00'),END=T+864e5,REVEAL=T-5*36e5,CLOSE=Date.parse('2026-12-17T23:50:00-05:00');
 /* Archivos del kit: súbelos al repositorio junto a index.html con estos nombres */
 const KIT={cover:['portada.png','portada.jpg'],story:['historia.png','historia.jpg']};
 const pad=n=>String(n).padStart(2,'0');
@@ -476,7 +476,7 @@ const keep=r=>{try{localStorage.setItem(STORE,JSON.stringify(r))}catch(e){}};
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(Date.now()>=CLOSE){msg('El plazo para enviar cartas cerró el jueves 17 a las 10:00 p. m., hora de Colombia.','err');return}
+  if(Date.now()>=CLOSE){msg('El plazo para enviar cartas cerró el jueves 17 a las 11:50 p. m., hora de Colombia.','err');return}
   const miss=[['nombre','tu nombre'],['fc','tu FC'],['cancion','el nombre de la canción'],['artista','el artista'],['texto','el fragmento o contexto de la canción'],['anime','el anime o manga'],['atexto','la frase o contexto del anime o manga']].filter(([id])=>!val(id));
   if(miss.length){msg('Falta '+miss.map(m=>m[1]).join(', ')+'.','err');$(miss[0][0]).focus();return}
   if(banned(val('anime'))){msg('Jujutsu Kaisen y Naruto no valen para esta sorpresa. Elige otro anime o manga.','err');$('anime').focus();return}
